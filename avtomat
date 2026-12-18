@@ -1,0 +1,25 @@
+states = {0, 1, 2}
+alphabet = {"a", "b"}
+transitions = {
+    (0, "a"): 1,
+    (0, "b"): 0,
+    (1, "a"): 1,
+    (1, "b"): 2,
+    (2, "a"): 1,
+    (2, "b"): 0,
+}
+start_state = 0
+accept_states = {2}
+def run_automaton(text):
+    current_state = start_state
+    for char in text:
+        if char not in alphabet:
+            return False
+        current_state = transitions[(current_state, char)]
+    return current_state in accept_states
+
+print(run_automaton("ab"))     # True
+print(run_automaton("aab"))    # True
+print(run_automaton("babab"))  # True
+print(run_automaton("aba"))    # False
+print(run_automaton("a"))      # False
