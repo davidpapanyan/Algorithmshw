@@ -1,0 +1,11 @@
+def single_number_1(nums):
+    """Գտնում է այն միակ թիվը, որը հանդիպում է 1 անգամ (մյուսները՝ 2 անգամ):"""
+    result = 0
+    for x in nums:
+        result ^= x
+    return result
+
+
+if __name__ == "__main__":
+    nums_1 = [4, 1, 2, 1, 2]
+    print("Single Number I:", single_number_1(nums_1))  # 4
