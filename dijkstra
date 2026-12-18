@@ -1,0 +1,27 @@
+graph = {
+    "A": [("B", 4), ("C", 2)],
+    "B": [("C", 5), ("D", 10)],
+    "C": [("E", 3)],
+    "D": [("F", 11)],
+    "E": [("D", 4)],
+    "F": [],
+}
+def dijkstra(graph, start):
+    distances = {node: float("inf") for node in graph}
+    distances[start] = 0
+    visited = []
+    while len(visited) < len(graph):
+        current = None
+        for node in graph:
+            if node not in visited:
+                if current is None or distances[node] < distances[current]:
+                    current = node
+        if current is None or distances[current] == float("inf"):
+            break
+        visited.append(current)
+        for neighbor, weight in graph[current]:
+            new_dist = distances[current] + weight
+            if new_dist < distances[neighbor]:
+                distances[neighbor] = new_dist
+    return distances
+print(dijkstra(graph, "A"))
