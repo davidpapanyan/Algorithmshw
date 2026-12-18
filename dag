@@ -1,0 +1,29 @@
+graph = {
+    "A": ["C"],
+    "B": ["C", "D"],
+    "C": ["E"],
+    "D": ["F"],
+    "E": ["F"],
+    "F": [],
+}
+def topo_sort(graph):
+    deps_count = {node: 0 for node in graph}
+    for node in graph:
+        for nxt in graph[node]:
+            deps_count[nxt] += 1
+    ready = []
+    for node in graph:
+        if deps_count[node] == 0:
+            ready.append(node)
+    result = []
+    while len(ready) > 0:
+        current = ready.pop(0)  
+        result.append(current)
+        for nxt in graph[current]:
+            deps_count[nxt] -= 1
+            if deps_count[nxt] == 0:
+                ready.append(nxt)
+    if len(result) != len(graph):
+        return None
+    return result
+print(topo_sort(graph))
