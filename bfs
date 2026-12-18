@@ -1,0 +1,19 @@
+graph = {
+    "A": ["B", "C"],
+    "B": ["D", "E"],
+    "C": ["F"],
+    "D": [],
+    "E": ["F"],
+    "F": [],
+}
+def bfs(graph, start):
+    visited = [start]  
+    queue = [start]    
+    while len(queue) > 0:
+        node = queue.pop(0)  
+        print(node, end=" ")
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.append(neighbor)
+                queue.append(neighbor)
+bfs(graph, "A")
