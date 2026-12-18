@@ -1,0 +1,23 @@
+def single_number_2(nums):
+    """Գտնում է այն միակ թիվը, որը հանդիպում է 1 անգամ (մյուսները՝ 3 անգամ):"""
+    result = 0
+    for i in range(32):
+        bit_sum = 0
+        for x in nums:
+            if (x >> i) & 1:
+                bit_sum += 1
+        if bit_sum % 3 != 0:
+            result |= (1 << i)
+
+    # Նշանի բիտի ուղղում բացասական 32-բիթանոց թվերի համար
+    if result >= 2**31:
+        result -= 2**32
+    return result
+
+
+if __name__ == "__main__":
+    nums_2 = [2, 2, 3, 2]
+    print("Single Number II:", single_number_2(nums_2))  # 3
+
+    nums_2_neg = [-2, -2, -5, -2]
+    print("Single Number II (բացասական):", single_number_2(nums_2_neg))  # -5
